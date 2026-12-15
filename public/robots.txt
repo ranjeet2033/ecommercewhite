@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /customer
+Disallow: /checkout
+Disallow: /cart
+Sitemap: /sitemap.xml

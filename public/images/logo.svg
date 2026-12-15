@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="84" viewBox="0 0 370 84" fill="none">
+  <defs>
+    <radialGradient id="emblemBg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#162032"/>
+      <stop offset="100%" stop-color="#070a12"/>
+    </radialGradient>
+    <linearGradient id="goldMet" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#faebc0"/>
+      <stop offset="35%" stop-color="#d4af37"/>
+      <stop offset="65%" stop-color="#fff1c1"/>
+      <stop offset="100%" stop-color="#b2821e"/>
+    </linearGradient>
+    <linearGradient id="whiteMet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Circular JYC Emblem -->
+  <circle cx="42" cy="42" r="37" fill="url(#emblemBg)"/>
+  <circle cx="42" cy="42" r="35.5" stroke="url(#goldMet)" stroke-width="2.4"/>
+  <circle cx="42" cy="42" r="32.2" stroke="url(#goldMet)" stroke-width="0.9" stroke-opacity="0.85"/>
+  <line x1="12" y1="38" x2="21" y2="38" stroke="url(#goldMet)" stroke-width="0.8" stroke-opacity="0.7"/>
+  <line x1="63" y1="38" x2="72" y2="38" stroke="url(#goldMet)" stroke-width="0.8" stroke-opacity="0.7"/>
+
+  <text x="27" y="45" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="url(#goldMet)">J</text>
+  <text x="57" y="45" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="url(#goldMet)">C</text>
+  <text x="42" y="47" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-weight="700" font-size="27" fill="url(#whiteMet)" stroke="#070a12" stroke-width="1.3" paint-order="stroke fill">Y</text>
+
+  <text x="42" y="57" text-anchor="middle" font-family="'Montserrat', Arial, sans-serif" font-weight="700" font-size="4.4" letter-spacing="1.4" fill="#f8fafc">JY COLLECTION</text>
+  <polygon points="42,61 44,63 42,65 40,63" fill="#f5df96"/>
+  <text x="42" y="70" text-anchor="middle" font-family="'Montserrat', Arial, sans-serif" font-weight="600" font-size="3.1" letter-spacing="0.9" fill="url(#goldMet)">WEAR YOUR STYLE</text>
+
+  <!-- Hairline Divider -->
+  <line x1="92" y1="16" x2="92" y2="68" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1"/>
+
+  <!-- Right Wordmark Lockup -->
+  <text x="108" y="44" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" letter-spacing="5" fill="#f8fafc">J<tspan fill="url(#goldMet)">Y</tspan>C</text>
+  <rect x="202" y="23" width="120" height="20" rx="10" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1"/>
+  <text x="262" y="36" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="8.6" letter-spacing="0.9" fill="#38bdf8">JYCOLLECTION.IN</text>
+
+  <text x="109" y="64" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="10.2" letter-spacing="3.2" fill="url(#goldMet)">JY COLLECTION <tspan fill="#64748b">•</tspan> <tspan fill="#cbd5e1" font-size="9.2" letter-spacing="2.2">WEAR YOUR STYLE</tspan></text>
+</svg>

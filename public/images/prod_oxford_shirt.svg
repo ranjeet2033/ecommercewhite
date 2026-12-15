@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="1"/>
+    </radialGradient>
+    <pattern id="ggrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="#0b0f19"/>
+  <rect width="600" height="800" fill="url(#ggrid)"/>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect x="32" y="32" width="210" height="30" rx="4" fill="#818cf8"/>
+  <text x="46" y="52" font-family="Consolas, monospace" font-weight="700" font-size="13" letter-spacing="1.5" fill="#0b0f19">CAMPUS EDIT</text>
+  
+        <path d="M200 140 L300 200 L400 140 L510 215 L470 325 L420 295 L420 595 L180 595 L180 295 L130 325 L90 215 Z" fill="#18222d" stroke="#818cf8" stroke-width="3"/>
+        <polygon points="200,140 265,205 300,245 230,230" fill="#223040" stroke="#818cf8" stroke-width="2"/>
+        <polygon points="400,140 335,205 300,245 370,230" fill="#223040" stroke="#818cf8" stroke-width="2"/>
+        <line x1="300" y1="245" x2="300" y2="595" stroke="#818cf8" stroke-opacity="0.6" stroke-width="2"/>
+        <rect x="215" y="275" width="58" height="65" rx="4" fill="#202c3a" stroke="#818cf8" stroke-opacity="0.5"/>
+        <circle cx="300" cy="300" r="4" fill="#818cf8"/><circle cx="300" cy="370" r="4" fill="#818cf8"/><circle cx="300" cy="440" r="4" fill="#818cf8"/>
+  <text x="300" y="690" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" letter-spacing="2" fill="#f8fafc">STRIPED BOXY SHIRT</text>
+  <text x="300" y="725" text-anchor="middle" font-family="Consolas, monospace" font-size="14" letter-spacing="3" fill="#818cf8">POPLIN STREET CUT</text>
+</svg>

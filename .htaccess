@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Prevent direct access to sensitive files and directories on shared hosting
+    RewriteRule ^\. - [F,L]
+    RewriteRule ^composer\.(json|lock)$ - [F,L,NC]
+    RewriteRule ^package(-lock)?\.json$ - [F,L,NC]
+    RewriteRule ^(artisan|phpunit\.xml|vite\.config\.js|README\.md|DEPLOYMENT\.md|deploy\.sh)$ - [F,L,NC]
+    RewriteRule \.(sql|log|bak|env|sh)$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|scratch|storage|tests|vendor)($|/) - [F,L,NC]
+
+    # Route all web requests into public/ transparently when root is mapped as docroot
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Disable Directory Index Browsing
+Options -Indexes

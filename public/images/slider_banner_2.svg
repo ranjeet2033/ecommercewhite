@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" fill="none">
+  <defs>
+    <radialGradient id="b2g" cx="76%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#1d4ed8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="1"/>
+    </radialGradient>
+    <pattern id="grid2" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="720" fill="#0b0f19"/>
+  <rect width="1600" height="720" fill="url(#grid2)"/>
+  <rect width="1600" height="720" fill="url(#b2g)"/>
+  <g transform="translate(970, 95)">
+    <path d="M180 78 L265 130 L350 78 L452 142 L418 242 L372 218 L372 465 L158 465 L158 218 L112 242 L78 142 Z" fill="#152038" stroke="#60a5fa" stroke-width="3"/>
+    <polygon points="180,78 238,136 265,172 204,160" fill="#1e2d4d" stroke="#60a5fa" stroke-width="2"/>
+    <polygon points="350,78 292,136 265,172 326,160" fill="#1e2d4d" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="265" y1="172" x2="265" y2="465" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="190" y="210" width="50" height="58" rx="4" fill="#1b2844" stroke="#60a5fa" stroke-opacity="0.5"/>
+  </g>
+</svg>
