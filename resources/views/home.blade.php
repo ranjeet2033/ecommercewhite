@@ -529,7 +529,7 @@
   @if(isset($tabProducts) && $tabProducts->isNotEmpty())
     <section class="py-5">
       <div class="container">
-        <div class="d-flex flex-nowrap flex-md-wrap justify-content-start justify-content-md-center gap-2 mb-4 overflow-auto pb-1" id="jycCategoryTabs" style="scrollbar-width:none;">
+        <div class="d-flex flex-nowrap flex-md-wrap justify-content-start justify-content-md-center gap-2 mb-4 overflow-auto pb-2" id="jycCategoryTabs" style="scrollbar-width:none; -webkit-overflow-scrolling:touch;">
           <button type="button" class="jyc-tab-btn active" data-filter="all">All Drops</button>
           @foreach($categories as $cat)
             <button type="button" class="jyc-tab-btn" data-filter="{{ $cat->slug }}">{{ $cat->name }}</button>

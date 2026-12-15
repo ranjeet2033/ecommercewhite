@@ -144,27 +144,27 @@
               </div>
             </div>
 
-            <p class="text-center text-secondary small mb-0 mt-2" style="font-size: 0.7rem;">
+            <p class="d-none d-lg-block text-center text-secondary small mb-0 mt-2" style="font-size: 0.7rem;">
               <i class="fa-solid fa-computer-mouse text-primary me-1"></i> Scroll or click side thumbnails to glide through angles in 3D
             </p>
           </div>
         </div>
 
         <!-- Right Column: Streetwear Product Details -->
-        <div class="col-lg-6">
-          <div class="mb-2 d-flex align-items-center justify-content-between">
+        <div class="col-lg-6 jyc-pdp-info-col">
+          <div class="mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="font-display fw-bold text-uppercase text-primary" style="letter-spacing: 0.14em; font-size: 0.85rem;">{{ $product->brand->name ?? (strtoupper($brand['name']) . ' LAB') }}</span>
+              <span class="jyc-pdp-brand-tag">{{ $product->brand->name ?? (strtoupper($brand['name']) . ' LAB') }}</span>
               @if ($product->is_best_seller)
-                <span class="badge bg-dark text-white fw-bold px-2.5 py-1 text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.08em;">BEST SELLER</span>
+                <span class="jyc-pdp-badge-pill">BEST SELLER</span>
               @elseif ($product->is_new_arrival)
-                <span class="badge bg-primary text-white fw-bold px-2.5 py-1 text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.08em;">NEW DROP</span>
+                <span class="jyc-pdp-badge-pill is-blue">NEW DROP</span>
               @endif
             </div>
-            <span class="badge bg-light border text-secondary font-label" style="font-size: 0.7rem; letter-spacing: 0.05em;">SKU: {{ $product->sku ?: (strtoupper($brand['name']) . '-PRD-' . $product->id) }}</span>
+            <span class="jyc-pdp-sku-tag">SKU: {{ $product->sku ?: (strtoupper($brand['name']) . '-PRD-' . $product->id) }}</span>
           </div>
 
-          <h1 class="font-display display-6 mb-3" style="font-weight: 800; color: #0b0f19; letter-spacing: -0.01em;">{{ $product->name }}</h1>
+          <h1 class="jyc-pdp-title mb-2">{{ $product->name }}</h1>
 
           @php
             $descData = [];
@@ -175,43 +175,44 @@
             }
           @endphp
 
-          <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3 mb-4 small text-secondary fw-semibold">
-            <span><i class="fa-solid fa-layer-group text-primary me-1"></i>240+ GSM Heavyweight</span>
-            <span>|</span>
-            <span><i class="fa-solid fa-certificate text-primary me-1"></i>Pre-Shrunk &amp; Bio-Washed</span>
-            <span>|</span>
-            <span class="text-success fw-bold"><i class="fa-solid fa-circle-check me-1"></i>In Stock</span>
-            <span>|</span>
-            <span class="text-success fw-bold"><i class="fa-solid fa-hand-holding-dollar me-1"></i>COD Available</span>
-          </div>
-
-          <!-- Pricing Block -->
-          <div class="mb-4 p-3 p-md-4 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
-            <div class="d-flex align-items-baseline gap-3 mb-1">
-              <span class="fs-2 fw-bold font-display" style="color: #0b0f19;">₹{{ number_format($product->price, 0) }}</span>
+          <!-- Clean Open Pricing & Meta Strip (No bulky nested box) -->
+          <div class="jyc-pdp-price-row mb-3">
+            <div class="d-flex align-items-baseline gap-2 flex-wrap">
+              <span class="jyc-pdp-price-main">₹{{ number_format($product->price, 0) }}</span>
               @if ($product->sale_price && $product->sale_price > $product->price)
-                <span class="text-secondary text-decoration-line-through fs-5">₹{{ number_format($product->sale_price, 0) }}</span>
-                <span class="badge bg-primary text-white font-label fw-bold px-2 py-1">DROP DEAL</span>
+                <span class="text-secondary text-decoration-line-through" style="font-size: 0.95rem;">₹{{ number_format($product->sale_price, 0) }}</span>
+                <span class="jyc-pdp-save-tag">SAVE {{ round((($product->sale_price - $product->price) / $product->sale_price) * 100) }}%</span>
               @endif
+              <span class="text-secondary" style="font-size: 0.76rem;">MRP incl. of all taxes</span>
             </div>
-            <p class="small text-secondary mb-0" style="font-size: 0.84rem;">
-              <i class="fa-solid fa-truck-fast text-primary me-1"></i> Inclusive of GST &bull; <strong>Free Express Shipping</strong> on orders above ₹1,999.
-            </p>
+            <div class="jyc-pdp-inline-meta mt-2">
+              <span><i class="fa-solid fa-layer-group"></i> 240+ GSM</span>
+              <span>&bull;</span>
+              <span><i class="fa-solid fa-truck-fast"></i> Free shipping above ₹{{ number_format((float)\App\Models\Setting::getVal('shipping_rate_limit', 1999), 0) }}</span>
+              <span>&bull;</span>
+              <span class="text-success fw-semibold"><i class="fa-solid fa-circle-check"></i> COD Available</span>
+            </div>
           </div>
 
           <!-- Color Options -->
           @if($colors->isNotEmpty())
           <div class="mb-4">
-            <label class="fw-bold font-label text-uppercase mb-2 text-dark" style="letter-spacing: 0.12em; font-size: 0.8rem;">SELECT COLORWAY</label>
-            <div class="d-flex flex-wrap gap-2" id="coutureColorButtons">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="jyc-pdp-field-label m-0">SELECT COLORWAY</label>
+              <span class="small text-secondary fw-semibold" style="font-size: 0.74rem;" id="selectedColorDisplay">{{ $colors->first() }}</span>
+            </div>
+            <div class="jyc-pdp-color-grid" id="coutureColorButtons">
               @foreach($colors as $color)
                 @php
                   $hexMap = ['black' => '#111111', 'charcoal' => '#3f3f46', 'white' => '#f8fafc', 'off-white' => '#e4e4e7', 'olive' => '#556b2f', 'sage' => '#84a98c', 'navy' => '#1e3a8a', 'volt' => '#38bdf8', 'beige' => '#d6c7b2', 'rust' => '#c2410c'];
                   $dotHex = $hexMap[strtolower($color)] ?? strtolower($color);
                 @endphp
-                <button type="button" class="btn cout-color-btn {{ $loop->first ? 'active btn-dark text-white' : 'btn-outline-secondary text-dark' }} px-3 py-1 font-label text-uppercase" style="font-size: 0.76rem; letter-spacing: 0.08em;" onclick="selectStreetColor(this, '{{ $color }}')">
-                  <span class="color-dot me-2" style="display:inline-block; width:10px; height:10px; border-radius:50%; background-color: {{ $dotHex }}; border: 1px solid rgba(0,0,0,0.25);"></span>
-                  {{ $color }}
+                <button type="button"
+                        class="cout-color-btn {{ $loop->first ? 'active' : '' }}"
+                        title="{{ ucfirst($color) }}"
+                        aria-label="{{ ucfirst($color) }}"
+                        style="background-color: {{ $dotHex }};"
+                        onclick="selectStreetColor(this, '{{ $color }}'); if(document.getElementById('selectedColorDisplay')) document.getElementById('selectedColorDisplay').textContent='{{ ucfirst($color) }}';">
                 </button>
               @endforeach
             </div>
@@ -221,19 +222,19 @@
           <!-- Sizing Options -->
           <div class="mb-4">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <label class="fw-bold font-label text-uppercase text-dark" style="letter-spacing: 0.1em; font-size: 0.82rem;">SELECT FIT SIZE</label>
-              <span class="small text-primary fw-semibold" style="font-size: 0.72rem;"><i class="fa-solid fa-ruler-horizontal me-1"></i>Relaxed Oversized Fit</span>
+              <label class="jyc-pdp-field-label m-0">SELECT FIT SIZE</label>
+              <span class="small text-primary fw-semibold" style="font-size: 0.74rem;"><i class="fa-solid fa-ruler-horizontal me-1"></i>Relaxed Oversized Fit</span>
             </div>
-            <div class="d-flex flex-wrap gap-2 align-items-center" id="coutureSizeButtons">
+            <div class="jyc-pdp-size-grid" id="coutureSizeButtons">
               @if ($sizes->isNotEmpty())
                 @foreach($sizes as $sz)
-                  <button type="button" class="btn cout-size-btn {{ $loop->first ? 'active btn-dark text-white' : 'btn-outline-secondary text-dark' }} font-label text-uppercase fw-bold" onclick="selectStreetSize(this, '{{ $sz }}')">
+                  <button type="button" class="cout-size-btn {{ $loop->first ? 'active' : '' }}" onclick="selectStreetSize(this, '{{ $sz }}')">
                     {{ $sz }}
                   </button>
                 @endforeach
               @else
                 @foreach(['XS', 'S', 'M', 'L', 'XL', 'XXL'] as $sz)
-                  <button type="button" class="btn cout-size-btn {{ $sz === 'L' ? 'active btn-dark text-white' : 'btn-outline-secondary text-dark' }} font-label text-uppercase fw-bold" onclick="selectStreetSize(this, '{{ $sz }}')">
+                  <button type="button" class="cout-size-btn {{ $sz === 'L' ? 'active' : '' }}" onclick="selectStreetSize(this, '{{ $sz }}')">
                     {{ $sz }}
                   </button>
                 @endforeach
@@ -242,33 +243,30 @@
           </div>
 
           <!-- Action Buttons -->
-          <div class="d-flex gap-2 mb-3">
+          <div class="jyc-pdp-cta-row mb-3">
             <button type="button"
-              class="jyc-btn-dark flex-grow-1 py-3 d-flex align-items-center justify-content-center gap-2"
+              class="jyc-pdp-btn-bag"
               onclick="addToBag({{ $product->id }})">
-              <i class="fa-solid fa-cart-plus fs-6"></i> <span>ADD TO BAG</span>
+              <i class="fa-solid fa-cart-plus"></i> <span>ADD TO BAG</span>
             </button>
 
             <button type="button"
-              class="btn flex-grow-1 py-3 d-flex align-items-center justify-content-center gap-2 font-label fw-bold"
-              style="background: #2563eb; color: #ffffff; border: none; letter-spacing: 0.08em; font-size: 0.85rem; border-radius: 6px;"
+              class="jyc-pdp-btn-buy"
               onclick="buyNow({{ $product->id }}, this)">
-              <i class="fa-solid fa-bolt fs-6"></i> <span>BUY NOW</span>
+              <i class="fa-solid fa-bolt"></i> <span>BUY NOW</span>
             </button>
           </div>
 
           <!-- Secondary Actions -->
-          <div class="d-flex justify-content-center gap-5 mb-4">
-            <button type="button" class="btn btn-link text-dark text-decoration-none small p-0 fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.05em;" onclick="toggleWishlist({{ $product->id }}, this)">
-              <i class="@if(Auth::check() ? \App\Models\Wishlist::where('customer_id', auth()->user()->customer->id ?? 0)->where('product_id', $product->id)->exists() : in_array($product->id, session('wishlist', []))) fa-solid text-primary @else fa-regular @endif fa-heart me-1 fs-6"></i>
-              <span>SAVE TO WISHLIST</span>
+          <div class="jyc-pdp-secondary-links mb-3">
+            <button type="button" class="jyc-pdp-text-link" onclick="toggleWishlist({{ $product->id }}, this)">
+              <i class="@if(Auth::check() ? \App\Models\Wishlist::where('customer_id', auth()->user()->customer->id ?? 0)->where('product_id', $product->id)->exists() : in_array($product->id, session('wishlist', []))) fa-solid text-primary @else fa-regular @endif fa-heart"></i>
+              <span>Save to Wishlist</span>
             </button>
-
-            <span class="text-secondary opacity-50">|</span>
-
-            <button type="button" class="btn btn-link text-dark text-decoration-none small p-0 fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.05em;" data-bs-toggle="modal" data-bs-target="#productEnquiryModal">
-              <i class="fa-solid fa-comments text-primary me-1 fs-6"></i>
-              <span>ASK ABOUT FIT</span>
+            <span class="text-muted opacity-50">&bull;</span>
+            <button type="button" class="jyc-pdp-text-link" data-bs-toggle="modal" data-bs-target="#productEnquiryModal">
+              <i class="fa-regular fa-comment-dots text-primary"></i>
+              <span>Ask About Fit</span>
             </button>
           </div>
 
@@ -540,11 +538,9 @@
 
   function selectStreetSize(btn, sizeName) {
       document.querySelectorAll('.cout-size-btn').forEach(b => {
-          b.classList.remove('active', 'btn-dark', 'text-white');
-          b.classList.add('btn-outline-secondary', 'text-dark');
+          b.classList.remove('active');
       });
-      btn.classList.remove('btn-outline-secondary', 'text-dark');
-      btn.classList.add('active', 'btn-dark', 'text-white');
+      btn.classList.add('active');
       selectedStreetSize = sizeName;
 
       document.querySelectorAll('.rail-size-btn').forEach(b => {
@@ -560,11 +556,9 @@
 
   function selectStreetColor(btn, colorName) {
       document.querySelectorAll('.cout-color-btn').forEach(b => {
-          b.classList.remove('active', 'btn-dark', 'text-white');
-          b.classList.add('btn-outline-secondary', 'text-dark');
+          b.classList.remove('active');
       });
-      btn.classList.remove('btn-outline-secondary', 'text-dark');
-      btn.classList.add('active', 'btn-dark', 'text-white');
+      btn.classList.add('active');
       selectedColor = colorName;
       showToast("Selected colorway: " + colorName);
   }

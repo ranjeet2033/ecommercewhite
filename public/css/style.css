@@ -3558,13 +3558,16 @@ select option:checked {
   font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.42rem 1.05rem;
-  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 8px;
   border: 1px solid #e2e8f0;
   background: #f8fafc;
   color: #334155;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.25;
   transition: all 0.22s ease;
 }
 .jyc-capsule-pill:hover,
@@ -4080,15 +4083,18 @@ select option:checked {
 /* --- Interactive Tabbed Collection Filter --- */
 .jyc-tab-btn {
   font-family: var(--font-label);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.5rem 1.15rem;
-  border-radius: 999px;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #334155;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  line-height: 1.25;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -4098,6 +4104,7 @@ select option:checked {
   color: #ffffff;
   border-color: #0b0f19;
 }
+#jycCategoryTabs::-webkit-scrollbar { display: none; }
 
 @media (max-width: 991.98px) {
   .jyc-capsule-strip {
@@ -4117,7 +4124,8 @@ select option:checked {
     white-space: nowrap;
     flex-shrink: 0;
     font-size: 0.66rem;
-    padding: 0.34rem 0.85rem;
+    padding: 0.36rem 0.85rem;
+    border-radius: 8px;
   }
   .jyc-hero-section {
     padding-bottom: 1.5rem;
@@ -4133,15 +4141,18 @@ select option:checked {
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
   }
   .jyc-hero-mobile-banner img {
-    aspect-ratio: 16 / 10;
+    width: 100%;
+    height: 400px;
+    min-height: 380px;
+    max-height: 480px;
     object-fit: cover;
     object-position: center top;
   }
   .jyc-hero-slider .hero-banner-arrow {
-    top: 118px;
-    width: 32px;
-    height: 32px;
-    font-size: 0.76rem;
+    top: 205px;
+    width: 34px;
+    height: 34px;
+    font-size: 0.78rem;
   }
   .jyc-hero-scrim {
     background: linear-gradient(180deg, rgba(243, 246, 250, 0.94) 0%, rgba(255, 255, 255, 0.96) 100%);
@@ -4357,6 +4368,15 @@ select option:checked {
   .jyc-pdp-gallery-row {
     flex-direction: column;
   }
+  .jyc-pdp-3d-stage {
+    height: 405px;
+    perspective-origin: 50% 50%;
+  }
+  .jyc-pdp-3d-item {
+    width: 82%;
+    height: 85%;
+    left: 50%;
+  }
   .jyc-pdp-thumb-rail {
     width: 100%;
     max-height: none;
@@ -4366,8 +4386,8 @@ select option:checked {
     justify-content: center;
   }
   .jyc-pdp-thumb-rail .jyc-3d-thumb {
-    width: 68px;
-    height: 84px;
+    width: 64px;
+    height: 78px;
   }
 }
 
@@ -4396,6 +4416,222 @@ select option:checked {
   background-color: #ffffff !important;
   color: #0b0f19 !important;
   border-color: #cbd5e1 !important;
+}
+
+/* Polished Mobile & Desktop PDP Purchase Panel (Clean Editorial D2C Layout) */
+.jyc-pdp-info-col {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+.jyc-pdp-brand-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+.jyc-pdp-badge-pill {
+  background: #0b0f19;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.jyc-pdp-badge-pill.is-blue {
+  background: #2563eb;
+}
+.jyc-pdp-sku-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #64748b;
+}
+.jyc-pdp-title {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: clamp(1.32rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  color: #0b0f19;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+}
+.jyc-pdp-price-row {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.jyc-pdp-price-main {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #0b0f19;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.jyc-pdp-save-tag {
+  background: #ecfdf5;
+  color: #059669;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.jyc-pdp-inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: #475569;
+  font-weight: 500;
+}
+.jyc-pdp-inline-meta i {
+  color: #2563eb;
+  margin-right: 3px;
+}
+.jyc-pdp-field-label {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #334155;
+  text-transform: uppercase;
+}
+.jyc-pdp-color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.jyc-pdp-studio-main .cout-color-btn {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  flex-shrink: 0;
+}
+.jyc-pdp-studio-main .cout-color-btn:hover {
+  transform: scale(1.1);
+}
+.jyc-pdp-studio-main .cout-color-btn.active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #0b0f19;
+  transform: scale(1.06);
+}
+
+.jyc-pdp-size-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.jyc-pdp-studio-main .cout-size-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.jyc-pdp-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.jyc-pdp-btn-bag,
+.jyc-pdp-btn-buy {
+  height: 46px;
+  border-radius: 8px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.jyc-pdp-btn-bag {
+  background: #0b0f19;
+  color: #ffffff;
+}
+.jyc-pdp-btn-bag:hover {
+  background: #1e293b;
+}
+.jyc-pdp-btn-buy {
+  background: #2563eb;
+  color: #ffffff;
+}
+.jyc-pdp-btn-buy:hover {
+  background: #1d4ed8;
+}
+
+.jyc-pdp-secondary-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0.25rem 0 0.5rem;
+}
+.jyc-pdp-text-link {
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+}
+.jyc-pdp-text-link:hover {
+  color: #0b0f19;
+}
+@media (max-width: 575.98px) {
+  .jyc-pdp-studio-main .cout-size-btn {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    font-size: 0.7rem !important;
+  }
+  .jyc-pdp-cta-row {
+    gap: 8px;
+  }
+  .jyc-pdp-btn-bag,
+  .jyc-pdp-btn-buy {
+    font-size: 0.74rem;
+    height: 44px;
+  }
+  .jyc-pdp-trust-strip {
+    padding: 0.75rem 0.35rem;
+    gap: 0.3rem;
+  }
+  .jyc-pdp-trust-item span {
+    font-size: 0.67rem;
+  }
+  .whatsapp-float-btn {
+    width: 44px !important;
+    height: 44px !important;
+    bottom: 16px !important;
+    right: 12px !important;
+  }
 }
 
 /* Minimalist Editorial Trust Strip & Description Accordion (Screenshot Style) */
@@ -4588,11 +4824,11 @@ select option:checked {
   gap: 0.45rem;
 }
 .plp-cat-pills .btn {
-  border-radius: 999px;
+  border-radius: 8px;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 0.36rem 0.9rem;
+  padding: 0.38rem 0.9rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -4607,14 +4843,15 @@ select option:checked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.34rem 0.78rem;
-  border-radius: 999px;
+  padding: 0.36rem 0.78rem;
+  border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #1e293b;
   font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
   transition: all 0.16s ease;
@@ -4971,8 +5208,8 @@ select option:checked {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  padding: 0.32rem 0.85rem;
-  border-radius: 999px;
+  padding: 0.38rem 0.9rem;
+  border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #f8fafc;
   color: #1e293b;
@@ -4982,6 +5219,7 @@ select option:checked {
   letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
+  line-height: 1.25;
   transition: all 0.18s ease;
 }
 .jyc-cat-text-pill:hover,
@@ -5000,8 +5238,9 @@ select option:checked {
   color: #0b0f19;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 999px;
-  padding: 0.3rem 0.85rem;
+  border-radius: 8px;
+  padding: 0.34rem 0.85rem;
+  white-space: nowrap;
   text-decoration: none;
   white-space: nowrap;
   transition: all 0.2s ease;
@@ -5169,7 +5408,7 @@ select option:checked {
     padding: 0.68rem 1.15rem;
     font-size: 0.69rem;
     letter-spacing: 0.1em;
-    border-radius: 999px;
+    border-radius: 8px;
   }
   .jyc-hero-dock-wrap {
     margin-top: 0.8rem !important;
